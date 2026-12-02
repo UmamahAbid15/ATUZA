@@ -1,0 +1,132 @@
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F7F6F2;
+    padding: 24px;
+    font-family: "DM Sans", sans-serif;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    background: #FFFFFF;
+    padding: 45px;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(37, 37, 34, 0.07);
+}
+
+.login-logo {
+    text-align: center;
+    color: #252522;
+    font-family: "Playfair Display", serif;
+    font-size: 36px;
+    letter-spacing: 5px;
+    margin: 0;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: #C5A982;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin: 8px 0 40px;
+}
+
+.login-card h2 {
+    color: #252522;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.login-description {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-card label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #252522;
+    margin: 15px 0 8px;
+}
+
+.login-card input {
+    padding: 13px;
+    border: 1px solid #E5E2DA;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.login-card input:focus {
+    border-color: #C5A982;
+}
+
+.login-card button {
+    margin-top: 25px;
+    padding: 14px;
+    background: #252522;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.login-card button:hover {
+    background: #C5A982;
+}
+
+.login-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.login-error {
+    color: #C0392B;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.login-footer {
+    text-align: center;
+    color: #999;
+    font-size: 11px;
+    margin-top: 35px;
+}
+.variant-manager {
+    margin-bottom: 30px;
+}
+
+.variant-existing-section {
+    margin-top: 20px;
+}
+
+.variant-add-section {
+    margin-top: 30px;
+}
+
+.variant-input-row {
+    align-items: end;
+    margin-bottom: 15px;
+}
+
+.variant-manager input[type="number"] {
+    max-width: 130px;
+}
+
+.variant-manager td small {
+    display: block;
+    margin-top: 5px;
+    color: #777;
+}

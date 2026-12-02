@@ -1,0 +1,31 @@
+
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+# Generated Prisma client
+**/generated/
+
+# AI development tool configurations
+**/.agents/
+**/.claude/
+**/.cursor/
+**/.devin/
