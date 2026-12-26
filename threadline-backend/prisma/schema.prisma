@@ -21,6 +21,12 @@ enum OrderStatus {
   DELIVERED
   CANCELLED
 }
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  CANCELLED
+}
 
 model User {
   id        String   @id @default(uuid())
@@ -116,6 +122,9 @@ model Order {
 
   paymentMethod   String      @default("COD")
   createdAt       DateTime    @default(now())
+  paymentStatus    PaymentStatus @default(PENDING)
+  paymentReference String?       @unique
+  paidAt           DateTime?
 
   user  User        @relation(fields: [userId], references: [id])
   items OrderItem[]

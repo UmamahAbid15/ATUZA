@@ -1697,3 +1697,50 @@ button:disabled {
         font-size: 29px;
     }
 }
+.order-card-payment {
+    padding: 18px 0;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.order-card-payment > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.order-card-payment > div > span:first-child {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #888;
+}
+
+.payment-status {
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.payment-paid {
+    background: #e5f4e9;
+    color: #24743b;
+}
+
+.payment-pending {
+    background: #fff3d6;
+    color: #98701b;
+}
+
+.payment-failed,
+.payment-cancelled {
+    background: #fde8e8;
+    color: #b42318;
+}
+
+.order-card-payment p {
+    margin: 10px 0 0;
+    color: #777;
+    font-size: 13px;
+}

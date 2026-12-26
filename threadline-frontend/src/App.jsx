@@ -30,6 +30,8 @@ import Checkout from "./storefront/pages/Checkout";
 import OrderSuccess from "./storefront/pages/OrderSuccess";
 import MyOrders from "./storefront/pages/MyOrders";
 import Wishlist from "./storefront/pages/Wishlist";
+import PaymentSuccess from "./storefront/pages/PaymentSuccess";
+import Register from "./storefront/pages/Register";
 import "./App.css";
 
 // ADMIN DASHBOARD LAYOUT
@@ -57,11 +59,12 @@ function App() {
                     <Route path="/shop" element={<Shop />} />
                     <Route path="/product/:id" element={<ProductDetails />} />
                     <Route path="/login" element={<Login />} />
+                    <Route path="/register" element={<Register />} />
                     <Route path="/account" element={<Account />} />
                     <Route path="/cart" element={<Cart />} />
                     <Route path="/checkout" element={<Checkout />} />
                     <Route path="/order-success" element={<OrderSuccess />} />
-
+                    <Route path="/payment-success" element={<PaymentSuccess />} />
                     <Route path="/my-orders" element={<MyOrders />} />
                     <Route path="/wishlist" element={<Wishlist />} />
                 </Route>

@@ -201,7 +201,11 @@ export const checkout = (deliveryDetails) =>
         method: "POST",
         body: JSON.stringify(deliveryDetails),
     });
-
+export const createPaymentSession = (deliveryDetails) =>
+    customerApiRequest("/payments/create-session", {
+        method: "POST",
+        body: JSON.stringify(deliveryDetails),
+    });
 // CUSTOMER ORDER HISTORY
 export const getUserOrders = () =>
     customerApiRequest("/orders");

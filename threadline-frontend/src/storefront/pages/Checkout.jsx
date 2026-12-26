@@ -2,8 +2,11 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-import { getCart, checkout } from "../../services/api";
-
+import {
+    getCart,
+    checkout,
+    createPaymentSession,
+} from "../../services/api";
 function Checkout() {
     const navigate = useNavigate();
 
@@ -12,7 +15,7 @@ function Checkout() {
     const [loading, setLoading] = useState(true);
     const [placingOrder, setPlacingOrder] = useState(false);
     const [error, setError] = useState("");
-
+    const [paymentMethod, setPaymentMethod] = useState("COD");
     const [deliveryDetails, setDeliveryDetails] = useState({
         shippingName: "",
         shippingPhone: "",
@@ -68,22 +71,28 @@ function Checkout() {
     const formatPrice = (price) =>
         `Rs. ${Number(price).toLocaleString("en-PK")}`;
 
-    const handlePlaceOrder = async (e) => {
-        e.preventDefault();
-        setError("");
+    
+    
+const handlePlaceOrder = async (e) => {
+    e.preventDefault();
+    setError("");
 
-        if (cartItems.length === 0) {
-            setError("Your cart is empty.");
-            return;
-        }
+    if (cartItems.length === 0) {
+        setError("Your cart is empty.");
+        return;
+    }
 
-        try {
-            setPlacingOrder(true);
+    try {
+        setPlacingOrder(true);
 
+        if (paymentMethod === "COD") {
+            // Existing Cash on Delivery checkout
             const data = await checkout(deliveryDetails);
 
             if (!data.success) {
-                throw new Error(data.message || "Unable to place order.");
+                throw new Error(
+                    data.message || "Unable to place order."
+                );
             }
 
             navigate("/order-success", {
@@ -92,12 +101,25 @@ function Checkout() {
                 },
             });
 
-        } catch (err) {
-            setError(err.message || "Unable to place your order.");
-        } finally {
-            setPlacingOrder(false);
+        } else {
+            // Safepay online checkout
+            const data = await createPaymentSession(deliveryDetails);
+
+            if (!data.success || !data.checkoutUrl) {
+                throw new Error(
+                    data.message || "Unable to initialize payment."
+                );
+            }
+
+            // Redirect customer to Safepay
+            window.location.assign(data.checkoutUrl);
         }
-    };
+
+    } catch (err) {
+        setError(err.message || "Unable to place your order.");
+        setPlacingOrder(false);
+    }
+};
 
     if (loading) {
         return (
@@ -205,23 +227,41 @@ function Checkout() {
                             />
                         </div>
 
-                        <div className="checkout-payment">
-                            <h3>Payment Method</h3>
+                        
+<div className="checkout-payment">
+    <h3>Payment Method</h3>
 
-                            <div className="payment-option">
-                                <input
-                                    type="radio"
-                                    checked
-                                    readOnly
-                                    aria-label="Cash on Delivery"
-                                />
+    <div className="payment-option">
+        <input
+            type="radio"
+            name="paymentMethod"
+            value="COD"
+            checked={paymentMethod === "COD"}
+            onChange={(e) => setPaymentMethod(e.target.value)}
+        />
 
-                                <div>
-                                    <strong>Cash on Delivery</strong>
-                                    <p>Pay when your order arrives.</p>
-                                </div>
-                            </div>
-                        </div>
+        <div>
+            <strong>Cash on Delivery</strong>
+            <p>Pay when your order arrives.</p>
+        </div>
+    </div>
+
+    <div className="payment-option">
+        <input
+            type="radio"
+            name="paymentMethod"
+            value="SAFEPAY"
+            checked={paymentMethod === "SAFEPAY"}
+            onChange={(e) => setPaymentMethod(e.target.value)}
+        />
+
+        <div>
+            <strong>Pay Online with Safepay</strong>
+            <p>Secure online payment through Safepay.</p>
+        </div>
+    </div>
+</div>
+
 
                     </section>
 
@@ -294,19 +334,23 @@ function Checkout() {
                             <p className="checkout-error">{error}</p>
                         )}
 
-                        <button
-                            type="submit"
-                            className="checkout-button"
-                            disabled={placingOrder}
+                    <button
+                             type="submit"
+                             className="checkout-button"
+                              disabled={placingOrder}
                         >
-                            {placingOrder
-                                ? "PLACING ORDER..."
-                                : "PLACE ORDER"}
-                        </button>
+                        {placingOrder
+                          ? "PLEASE WAIT..."
+                         : paymentMethod === "COD"
+                         ? "PLACE ORDER"
+                        : "PROCEED TO PAYMENT"}
+                   </button>
 
-                        <p className="checkout-note">
-                            Payment will be collected upon delivery.
-                        </p>
+<p className="checkout-note">
+    {paymentMethod === "COD"
+        ? "Payment will be collected upon delivery."
+        : "You will be redirected to Safepay to complete payment."}
+</p>
 
                     </aside>
 

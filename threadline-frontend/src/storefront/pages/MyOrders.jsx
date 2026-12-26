@@ -34,6 +34,12 @@ function MyOrders() {
         });
     };
 
+    const formatStatus = (status) => {
+        if (!status) return "Unknown";
+
+        return status.charAt(0) + status.slice(1).toLowerCase();
+    };
+
     if (loading) {
         return <div className="orders-message">Loading your orders...</div>;
     }
@@ -53,9 +59,8 @@ function MyOrders() {
             {orders.length === 0 ? (
                 <div className="orders-empty">
                     <h2>No orders yet</h2>
-                    <p>
-                        You haven't placed any orders with us yet.
-                    </p>
+                    <p>You haven't placed any orders with us yet.</p>
+
                     <Link to="/shop" className="orders-shop-button">
                         EXPLORE COLLECTION
                     </Link>
@@ -70,8 +75,10 @@ function MyOrders() {
                                     <h3>{order.orderNumber || order.id}</h3>
                                 </div>
 
-                                <span className={`order-status status-${order.status?.toLowerCase()}`}>
-                                    {order.status}
+                                <span
+                                    className={`order-status status-${order.status?.toLowerCase()}`}
+                                >
+                                    {formatStatus(order.status)}
                                 </span>
                             </div>
 
@@ -99,9 +106,26 @@ function MyOrders() {
                                 </div>
 
                                 <div>
-                                    <span>PAYMENT</span>
+                                    <span>PAYMENT METHOD</span>
                                     <p>{order.paymentMethod}</p>
                                 </div>
+                            </div>
+
+                            <div className="order-card-payment">
+                                <div>
+                                    <span>PAYMENT STATUS</span>
+                                    <span
+                                        className={`payment-status payment-${order.paymentStatus?.toLowerCase()}`}
+                                    >
+                                        {formatStatus(order.paymentStatus)}
+                                    </span>
+                                </div>
+
+                                {order.paidAt && (
+                                    <p>
+                                        Paid on: {formatDate(order.paidAt)}
+                                    </p>
+                                )}
                             </div>
 
                             <div className="order-card-products">
@@ -110,9 +134,7 @@ function MyOrders() {
                                         <span>
                                             {item.variant.product.name}
                                         </span>
-                                        <span>
-                                            Qty: {item.quantity}
-                                        </span>
+                                        <span>Qty: {item.quantity}</span>
                                     </div>
                                 ))}
                             </div>

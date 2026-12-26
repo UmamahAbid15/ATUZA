@@ -67,6 +67,11 @@ function Login() {
     };
 
     return (
+         <>
+             {successMessage && (
+              <p className="auth-success">{successMessage}
+        </p>
+                )}
         <main className="customer-auth-page">
             <div className="customer-auth-container">
 
@@ -125,6 +130,7 @@ function Login() {
 
             </div>
         </main>
+        </>
     );
 }
 
